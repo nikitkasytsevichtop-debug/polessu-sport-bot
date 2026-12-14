@@ -11,7 +11,7 @@
 3. В терминале VPS скачайте архив выпуска. Выполните в пустом каталоге.
 
 ```bash
-url=https://github.com/nikitkasytsevichtop-debug/polessu-sport-bot/releases/download/v1.0.0
+url=https://raw.githubusercontent.com/nikitkasytsevichtop-debug/polessu-sport-bot/downloads/v1.0.0
 curl -fLO "$url/polessu-debian.tar.gz" &&
 curl -fLO "$url/polessu-debian.tar.gz.sha256" &&
 sha256sum -c polessu-debian.tar.gz.sha256 &&
