@@ -1,0 +1,36 @@
+[Unit]
+Description=PolesSU sports timetable
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+DynamicUser=yes
+User=polessu-bot
+StateDirectory=polessu-bot
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/polessu-bot
+EnvironmentFile=/etc/polessu-bot/bot.env
+Environment=GOMEMLIMIT=80MiB
+ExecStart=/opt/polessu-bot/bot -cache /var/lib/polessu-bot/cache
+Restart=on-failure
+RestartSec=15s
+TimeoutStopSec=15s
+MemoryMax=128M
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

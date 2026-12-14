@@ -1,0 +1,6 @@
+/bot
+/dist/
+.env*
+*.env
+/cache/
+*.log
